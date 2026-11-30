@@ -55,14 +55,14 @@ export default async function SobrePage() {
     <main className="flex-1 overflow-x-clip bg-[url('/sobre-autora-background-v2.png')] bg-[length:100%_auto] bg-repeat-y bg-top">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-10">
         <div className="flex flex-col items-center text-center">
-          <PaperFrame round className="shrink-0">
-            <div className="relative h-44 w-44 overflow-hidden rounded-full bg-branco sm:h-56 sm:w-56">
+          <PaperFrame portrait className="w-60 shrink-0 sm:w-80">
+            <div className="relative h-full w-full overflow-hidden bg-branco">
               {about.author_photo_url ? (
                 <Image
                   src={about.author_photo_url}
                   alt={about.author_name}
                   fill
-                  sizes="224px"
+                  sizes="(min-width: 640px) 205px, 154px"
                   className="object-cover"
                   style={imagePositionStyle(parseImagePosition(about.author_photo_position))}
                 />
@@ -91,14 +91,14 @@ export default async function SobrePage() {
           </div>
         </div>
 
-        <PaperFrame className="mt-28">
-          <div className="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-lg bg-branco">
+        <PaperFrame className="mt-12 sm:mt-16">
+          <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-branco">
             {about.travel_photo_1_url ? (
               <Image
                 src={about.travel_photo_1_url}
                 alt={`Foto de viagem de ${about.author_name}`}
                 fill
-                sizes="(min-width: 1024px) 1128px, 96vw"
+                sizes="(min-width: 1152px) 843px, 79vw"
                 className="object-cover"
                 style={imagePositionStyle(parseImagePosition(about.travel_photo_1_position))}
               />
@@ -124,14 +124,14 @@ export default async function SobrePage() {
 
         </div>
 
-        <PaperFrame flip className="mt-28">
-          <div className="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-lg bg-branco">
+        <PaperFrame flip className="mt-12 sm:mt-16">
+          <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-branco">
             {about.travel_photo_2_url ? (
               <Image
                 src={about.travel_photo_2_url}
                 alt={`Foto de viagem de ${about.author_name}`}
                 fill
-                sizes="(min-width: 1024px) 1128px, 96vw"
+                sizes="(min-width: 1152px) 843px, 79vw"
                 className="object-cover"
                 style={imagePositionStyle(parseImagePosition(about.travel_photo_2_position))}
               />
